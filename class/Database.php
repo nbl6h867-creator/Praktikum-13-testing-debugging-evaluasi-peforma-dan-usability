@@ -172,6 +172,65 @@ class Database
         return $ok;
     }
 
+    // === METHOD PRAKTIKUM 12: REST API ARTIKEL ===
+    public function getAllArticles()
+    {
+        $sql = "SELECT id_artikel AS id, judul, kategori, status, isi, created_at 
+                FROM artikel ORDER BY id_artikel DESC";
+        $result = $this->conn->query($sql);
+        $data = [];
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $data[] = $row;
+            }
+        }
+        return $data;
+    }
+
+    public function articleExists($id)
+    {
+        $stmt = $this->conn->prepare("SELECT id_artikel FROM artikel WHERE id_artikel = ? LIMIT 1");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $exists = (bool) $res->fetch_assoc();
+        $stmt->close();
+        return $exists;
+    }
+
+    public function createArticle($judul, $isi, $kategori = 'Umum', $status = 'Publish', $tag = '')
+    {
+        $stmt = $this->conn->prepare(
+            "INSERT INTO artikel (judul, kategori, status, tag, isi) VALUES (?, ?, ?, ?, ?)"
+        );
+        $stmt->bind_param("sssss", $judul, $kategori, $status, $tag, $isi);
+        if ($stmt->execute()) {
+            $insertId = $stmt->insert_id;
+            $stmt->close();
+            return $insertId;
+        }
+        $stmt->close();
+        return false;
+    }
+
+    public function updateArticle($id, $judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            "UPDATE artikel SET judul = ?, isi = ? WHERE id_artikel = ?"
+        );
+        $stmt->bind_param("ssi", $judul, $isi, $id);
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
+    }
+    public function deleteArticle($id)
+    {
+        $stmt = $this->conn->prepare("DELETE FROM artikel WHERE id_artikel = ?");
+        $stmt->bind_param("i", $id);
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
+    }
     public function close()
     {
         if ($this->conn) {

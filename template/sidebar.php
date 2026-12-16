@@ -1,6 +1,7 @@
 <aside class="sidebar">
     <nav>
         <?php if (Auth::check()): ?>
+            <a href="/Lab10Web_php_oop/artikel/api-demo">Demo REST API</a>
             <a href="/Lab10Web_php_oop/dashboard/index">Dashboard</a>
             <a href="/Lab10Web_php_oop/profil/index">Profil Saya</a>
             <?php if ((Auth::user()["role"] ?? "") === "admin"): ?>
@@ -18,6 +19,7 @@
             <hr style="border:0; border-top:1px solid #cfd8dc; margin:10px 0;">
             <a href="/Lab10Web_php_oop/auth/logout" style="color:#c62828;">Logout</a>
         <?php else: ?>
+            <a href="/Lab10Web_php_oop/artikel/api-demo">Demo REST API</a>
             <a href="/Lab10Web_php_oop/auth/login">Login</a>
             <a href="/Lab10Web_php_oop/auth/register">Registrasi</a>
             <hr style="border:0; border-top:1px solid #cfd8dc; margin:10px 0;">

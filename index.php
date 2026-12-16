@@ -22,17 +22,18 @@ $routes = [
     "admin/kelola" => __DIR__ . "/module/admin/kelola.php",
 
     // Modul CRUD Praktikum 10
-    "barang/index" => __DIR__ . "/module/barang/index.php",
-    "barang/tambah" => __DIR__ . "/module/barang/tambah.php",
-    "barang/ubah" => __DIR__ . "/module/barang/ubah.php",
-    "barang/hapus" => __DIR__ . "/module/barang/hapus.php",
-    "artikel/index" => __DIR__ . "/module/artikel/index.php",
-    "artikel/tambah" => __DIR__ . "/module/artikel/tambah.php",
-    "artikel/ubah" => __DIR__ . "/module/artikel/ubah.php",
-    "artikel/hapus" => __DIR__ . "/module/artikel/hapus.php",
-    "kategori/index" => __DIR__ . "/module/kategori/index.php",
-    "kategori/tambah" => __DIR__ . "/module/kategori/tambah.php",
-    "kategori/ubah" => __DIR__ . "/module/kategori/ubah.php",
+    "barang/index"     => __DIR__ . "/module/barang/index.php",
+    "barang/tambah"    => __DIR__ . "/module/barang/tambah.php",
+    "barang/ubah"      => __DIR__ . "/module/barang/ubah.php",
+    "barang/hapus"     => __DIR__ . "/module/barang/hapus.php",
+    "artikel/index"    => __DIR__ . "/module/artikel/index.php",
+    "artikel/tambah"   => __DIR__ . "/module/artikel/tambah.php",
+    "artikel/ubah"     => __DIR__ . "/module/artikel/ubah.php",
+    "artikel/hapus"    => __DIR__ . "/module/artikel/hapus.php",
+    "artikel/api-demo" => __DIR__ . "/module/artikel/api-demo.php",
+    "kategori/index"   => __DIR__ . "/module/kategori/index.php",
+    "kategori/tambah"  => __DIR__ . "/module/kategori/tambah.php",
+    "kategori/ubah"    => __DIR__ . "/module/kategori/ubah.php",
 ];
 
 $protectedRoutes = [

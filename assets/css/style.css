@@ -163,3 +163,19 @@ button:hover {
   color: #c62828;
   border: 1px solid #ef9a9a;
 }
+
+.api-article-card {
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.api-article-card h3 {
+  margin: 0 0 6px 0;
+}
+
+.api-article-card p {
+  margin: 0 0 8px 0;
+}
