@@ -179,3 +179,85 @@ button:hover {
 .api-article-card p {
   margin: 0 0 8px 0;
 }
+
+/* === STYLING PRAKTIKUM 13: PENCARIAN & PAGINATION AJAX === */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.search-bar {
+  margin-bottom: 12px;
+}
+
+.search-bar label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.search-bar input[type="search"] {
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.article-meta {
+  display: block;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.article-actions {
+  margin-top: 8px;
+}
+
+.btn-link {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #1d4ed8;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.btn-link.btn-secondary {
+  background: #475569;
+}
+
+#pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+#pagination button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+#pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-label {
+  font-size: 14px;
+}

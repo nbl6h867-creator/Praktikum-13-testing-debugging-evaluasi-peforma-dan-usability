@@ -231,6 +231,53 @@ class Database
         $stmt->close();
         return $ok;
     }
+
+    // === METHOD PRAKTIKUM 13: PAGINATION & PENCARIAN ARTIKEL AJAX ===
+    public function getArticlesPaginated($keyword = '', $page = 1, $perPage = 10)
+    {
+        $page = max(1, (int) $page);
+        $perPage = max(1, min(50, (int) $perPage));
+        $offset = ($page - 1) * $perPage;
+        $like = '%' . $keyword . '%';
+
+        // 1. Hitung total data yang cocok
+        $countSql = "SELECT COUNT(*) AS total FROM artikel WHERE judul LIKE ?";
+        $countStmt = $this->conn->prepare($countSql);
+        $countStmt->bind_param("s", $like);
+        $countStmt->execute();
+        $countResult = $countStmt->get_result();
+        $total = (int) ($countResult->fetch_assoc()['total'] ?? 0);
+        $countStmt->close();
+
+        // 2. Ambil data sesuai halaman (LIMIT & OFFSET)
+        $dataSql = "SELECT id_artikel AS id, judul, kategori, status, isi, created_at
+                    FROM artikel
+                    WHERE judul LIKE ?
+                    ORDER BY id_artikel DESC
+                    LIMIT ? OFFSET ?";
+        $dataStmt = $this->conn->prepare($dataSql);
+        $dataStmt->bind_param("sii", $like, $perPage, $offset);
+        $dataStmt->execute();
+        $result = $dataStmt->get_result();
+
+        $items = [];
+        while ($row = $result->fetch_assoc()) {
+            $items[] = $row;
+        }
+        $dataStmt->close();
+
+        $totalPages = (int) ceil($total / $perPage);
+
+        return [
+            'items' => $items,
+            'pagination' => [
+                'current_page' => $page,
+                'per_page' => $perPage,
+                'total' => $total,
+                'total_pages' => $totalPages
+            ]
+        ];
+    }
     public function close()
     {
         if ($this->conn) {

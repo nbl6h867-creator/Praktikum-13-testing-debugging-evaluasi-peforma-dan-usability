@@ -186,3 +186,27 @@ JSON
   "message": "Artikel berhasil dihapus"
 }
 ```
+
+
+## Praktikum 13: Testing, Debugging, Evaluasi Performa, Usability & Pagination AJAX
+
+Pengujian kualitas, debugging, audit performa, dan evaluasi usability dilakukan pada aplikasi modular **Lab10Web_php_oop** (database `latihan1`, tabel `artikel` dengan primary key `id_artikel`).
+
+### Fitur Tambahan: Pagination & Pencarian AJAX
+* **Endpoint API:** `GET /Lab10Web_php_oop/api/artikel-list.php?q=<kata_kunci>&page=<nomor_halaman>`
+* **File terkait:**
+  * `class/Database.php` (method `getArticlesPaginated`)
+  * `api/artikel-list.php` (respons JSON dengan prepared statement)
+  * `assets/js/artikel-list.js` (Fetch API, debounce 350 ms, dan `textContent`)
+  * `module/artikel/index.php` dan `assets/css/style.css`
+* **Cara kerja singkat:**
+  * **LIMIT & OFFSET:** Server membatasi hasil per halaman (10 data) menggunakan `OFFSET = (page - 1) * per_page` agar beban respons tetap ringan.
+  * **Fetch API:** Browser meminta data JSON ke `api/artikel-list.php` tanpa memuat ulang seluruh halaman dan selalu kembali ke halaman `1` saat kata kunci berubah.
+  * **Debounce:** Penundaan `350 ms` setelah pengguna berhenti mengetik sebelum request dikirim agar tidak membebani server.
+
+### Ringkasan Temuan Awal (Praktik C & D)
+* **Temuan Debugging (`/barang/index`):** Gambar item *HP Xiaomi Android* gagal dimuat dengan status `404 Not Found` pada `/Lab10Web_php_oop/assets/gambar/hp_xiaomi.jpg` (`1.2 kB`, `20 ms`), tercatat di tab **Network** dan **Console**.
+* **Audit Performa Awal (`/barang/index`):** `3 requests`, `7.1 kB transferred`, `10.6 kB resources`, resource terbesar `index` (`5.8 kB`), request terlama `hp_xiaomi.jpg` (`20 ms`), `DOMContentLoaded: 54 ms`, `Finish: 89 ms`.
+
+### Catatan Keamanan Laporan
+Password, token sesi, dan data pribadi responden tidak disertakan di dalam repositori maupun screenshot pengujian.
